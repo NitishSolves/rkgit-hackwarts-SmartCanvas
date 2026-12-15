@@ -4,7 +4,7 @@ A digital notebook for students. Take handwritten-style notes on boards with a p
 
 [Open StudyCanvas](https://www.studycanvas.me/)
 
-Made by Team Spark Coders for Hackwarts 2026 at RKGIT.
+StudyCanvas is an independent educational productivity product. The original version was created by Team Spark Coders for Hackwarts 2026 at RKGIT; this credits its origins without implying college ownership or endorsement.
 
 ## What it does
 
