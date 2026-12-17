@@ -155,13 +155,14 @@ canvasOuter.addEventListener('wheel', e=>{
    BOARD BACKGROUND  — toggle on canvasOuter
    CSS: .zb-canvas-outer.board-dark { background:#1a1d27 }
 ════════════════════════════════════ */
-document.getElementById('btn-theme').addEventListener('click',()=>{
+document.getElementById('btn-theme').addEventListener('click',function(){
   boardDark = !boardDark;
   // Set background directly on canvasOuter (CSS class + inline both, for guaranteed override)
   canvasOuter.classList.toggle('board-dark', boardDark);
   canvasOuter.style.background = boardDark ? '#1a1d27' : '#ffffff';
   // Active state on button
-  document.getElementById('btn-theme').classList.toggle('active', boardDark);
+  this.classList.toggle('active', boardDark);
+  this.setAttribute('aria-pressed', String(boardDark));
   // Refresh grid with correct colour
   drawGrid();
   // Refresh tab thumbnails so they show correct background
@@ -186,7 +187,10 @@ function drawGrid(){
 }
 
 document.getElementById('btn-grid').addEventListener('click',function(){
-  showGrid=!showGrid; this.classList.toggle('active',showGrid); drawGrid();
+  showGrid = !showGrid;
+  this.classList.toggle('active', showGrid);
+  this.setAttribute('aria-pressed', String(showGrid));
+  drawGrid();
 });
 
 /* ═════════════════════════════════════

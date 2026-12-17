@@ -1,7 +1,7 @@
 // Cache only the static app shell, never note data, URLs with note IDs, or analytics.
 const CACHE_PREFIX = 'studycanvas-app-shell-';
 // Increment the version whenever a cached shell file changes.
-const CACHE = CACHE_PREFIX + 'v1';
+const CACHE = CACHE_PREFIX + 'v2';
 const SHELL = [
   '/', '/styles.css', '/analytics-init.js', '/privacy.html',
   '/notes.html', '/notes-styles.css', '/notes-script.js', '/canvas.html',
