@@ -20,7 +20,7 @@ StudyCanvas is an independent educational productivity product. The original ver
 - No accounts, no sign-in and no cloud sync. Notes do not move between devices unless you export and import a backup.
 - Notes are tied to the site address used to create them. To move notes from the [previous Vercel address](https://rkgit-hackwarts-study-canvas-eta.vercel.app/notes.html) or the [non-www address](https://studycanvas.me/notes.html), export a backup from Settings there and import it on the [current site](https://www.studycanvas.me/notes.html).
 - Clearing this site's browser data removes your notes. Keep a backup.
-- After a successful online visit in a supported browser, the app shell is cached so you can reopen the notebook and boards offline on the same device and browser. Notes are not stored in the app cache; they remain in IndexedDB. Export a JSON backup before clearing site data.
+- After you open your notebook online in a supported browser, the app shell is cached so you can reopen the notebook and boards offline on the same device and browser. Notes are not stored in the app cache; they remain in IndexedDB. Export a JSON backup before clearing site data.
 
 ## Run it locally
 
