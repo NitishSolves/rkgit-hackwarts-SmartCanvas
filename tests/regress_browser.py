@@ -260,9 +260,10 @@ with sync_playwright() as p:
     check("pdf: no third-party script requested during export", not cdn, cdn)
     ctx.close()
 
-    # ── 12. Offline: a board that is open keeps working; a cold start fails (no service worker) ──
+    # ── 12. Offline: a cached board keeps working and opens in a new tab ──
     ctx = browser.new_context(**DESK)
     pg = open_board(ctx, "offline", tag="offline")
+    wait_flag(pg, "navigator.serviceWorker.controller !== null")
     pg.click('button[data-tool="pen"]')
     ctx.set_offline(True)
     stroke(pg, 200, 300, 500, 300)
@@ -272,12 +273,12 @@ with sync_playwright() as p:
     with pg.expect_download(timeout=15000) as dl:
         pg.click("#btn-export-pdf")
     check("offline: PDF export works while offline", dl.value.suggested_filename.endswith(".pdf"))
-    cold = ctx.new_page(); cold_failed = False
-    try:
-        cold.goto(BASE + "/canvas.html?id=offline", timeout=4000)
-    except Exception as e:
-        cold_failed = True
-    check("offline: cold start fails with no connection (documented limitation, no service worker)", cold_failed)
+    cold = ctx.new_page()
+    response = cold.goto(BASE + "/canvas.html?id=offline", timeout=4000)
+    wait_flag(cold, "typeof loadOk !== 'undefined' && loadOk === true")
+    check("offline: a cached board opens cold and contains the just-saved stroke",
+          response is not None and response.ok and response.from_service_worker
+          and cold.evaluate(ALPHA, [350, 300]) == 255)
     ctx.set_offline(False); ctx.close()
 
     # ── 13. Backup round trip (export from this build, import into an empty profile) ──
