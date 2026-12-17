@@ -20,7 +20,7 @@ StudyCanvas is an independent educational productivity product. The original ver
 - No accounts, no sign-in and no cloud sync. Notes do not move between devices unless you export and import a backup.
 - Notes are tied to the site address used to create them. To move notes from the [previous Vercel address](https://rkgit-hackwarts-study-canvas-eta.vercel.app/notes.html) or the [non-www address](https://studycanvas.me/notes.html), export a backup from Settings there and import it on the [current site](https://www.studycanvas.me/notes.html).
 - Clearing this site's browser data removes your notes. Keep a backup.
-- Once a board is open, drawing, saving and exporting work without a connection. The app itself is not stored for offline loading, so opening StudyCanvas with no connection can fail.
+- After a successful online visit in a supported browser, the app shell is cached so you can reopen the notebook and boards offline on the same device and browser. Notes are not stored in the app cache; they remain in IndexedDB. Export a JSON backup before clearing site data.
 
 ## Run it locally
 
@@ -61,3 +61,8 @@ python3 serve.py 8800            # serves the repo; /old/ is not available in th
 python3 regress_static.py
 python3 regress_browser.py       # needs the original build for the legacy tests, see the README in tests/
 ```
+
+### Offline release and rollback
+
+- Each release changing a cached file must increment `CACHE` in `offline-worker.js`. Install precaches the complete shell. A new worker waits until users close the old tabs before it replaces that shell. It never writes to IndexedDB.
+- To roll back to a release from before offline support, keep serving a replacement worker at `/offline-worker.js`. During activation, unregister it and delete only caches whose names start with `studycanvas-app-shell-`; never clear site data. Also remove registration from the rolled-back HTML so it cannot reattach. Test that reopening in the original browser still shows the existing notebook.

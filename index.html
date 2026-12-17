@@ -163,7 +163,7 @@
           "name": "Does StudyCanvas work offline?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Once a board is open, drawing, saving and exporting it work without an internet connection. StudyCanvas does not yet store the app itself for offline use, so opening StudyCanvas with no connection can fail."
+            "text": "After a successful online visit in a supported browser, you can reopen your notebook and boards offline on the same device and browser. If your browser clears site data, you will need to visit online again. Download a JSON backup to protect your notes."
           }
         },
         {
@@ -183,6 +183,7 @@
   <!-- Vercel Web Analytics: public pages only. The app pages do not load it. -->
   <script src="analytics-init.js"></script>
   <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/offline-init.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -298,7 +299,7 @@
         </details>
         <details class="faq__item">
           <summary>Does StudyCanvas work offline?</summary>
-          <p>Once a board is open, drawing, saving and exporting it work without an internet connection. StudyCanvas does not yet store the app itself for offline use, so opening StudyCanvas with no connection can fail.</p>
+          <p>After a successful online visit in a supported browser, you can reopen your notebook and boards offline on the same device and browser. If your browser clears site data, you will need to visit online again. Download a JSON backup to protect your notes.</p>
         </details>
         <details class="faq__item">
           <summary>How do I back up and restore my notes?</summary>
