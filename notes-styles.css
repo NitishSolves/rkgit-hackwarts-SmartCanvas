@@ -497,3 +497,6 @@ body.dark-theme .danger-card { border-color: #7f1d1d; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+.notes-results-status { margin: 0 0 10px; font-size: 0.9rem; }
+.notes-results-status:empty { margin: 0; }

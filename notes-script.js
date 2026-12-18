@@ -132,6 +132,9 @@ const pages        = document.querySelectorAll('.page');
 const navItems     = document.querySelectorAll('.nav-item');
 const themeToggle  = document.getElementById('theme-toggle');
 const emptyState   = document.getElementById('empty-state');
+const emptyTitle   = document.getElementById('notes-empty-title');
+const emptyHint    = document.getElementById('notes-empty-sub');
+const resultsStatus = document.getElementById('notes-results-status');
 const notesGrid    = document.getElementById('notes-grid');
 const fabBtn       = document.getElementById('fab-btn');
 const searchInput  = document.getElementById('search-input');
@@ -292,8 +295,18 @@ function getFiltered(){
 /* ── RENDER ── */
 function renderNotes(reset=true){
   const filtered=getFiltered();
-  if(reset){ shownCount=0; notesGrid.replaceChildren(); }
+  const isFiltered=Boolean(currentSearch)||activeFilter!=='all';
+  if(reset){
+    shownCount=0;
+    notesGrid.replaceChildren();
+    const message=isFiltered
+      ? (filtered.length===1?'1 matching note':filtered.length+' matching notes')
+      : '';
+    if(resultsStatus.textContent!==message) resultsStatus.textContent=message;
+  }
   if(!filtered.length){
+    emptyTitle.textContent=isFiltered?'No matching notes':'No notes yet';
+    emptyHint.textContent=isFiltered?'Try a different search or choose All.':'Use + to create your first note.';
     emptyState.style.display='flex';
     loadMoreBtn.style.display='none';
     return;
@@ -446,17 +459,27 @@ searchInput.addEventListener('input',()=>{
   searchClear.style.display=currentSearch?'block':'none';
   renderNotes();
 });
-searchClear.addEventListener('click',()=>{
+function clearNoteSearch(){
   searchInput.value=''; currentSearch='';
+  searchInput.focus();
   searchClear.style.display='none';
   renderNotes();
+}
+searchClear.addEventListener('click',clearNoteSearch);
+searchInput.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&searchInput.value&&!e.isComposing){
+    e.preventDefault();
+    clearNoteSearch();
+  }
 });
 
 /* ── FILTER CHIPS ── */
 document.getElementById('filter-chips').addEventListener('click',e=>{
   const chip=e.target.closest('.chip'); if(!chip)return;
-  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
-  chip.classList.add('active');
+  document.querySelectorAll('.chip').forEach(c=>{
+    c.classList.toggle('active',c===chip);
+    c.setAttribute('aria-pressed',String(c===chip));
+  });
   activeFilter=chip.dataset.sub;
   renderNotes();
 });
