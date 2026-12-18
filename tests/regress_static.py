@@ -28,9 +28,20 @@ for url, source in public_pages.items():
     desc = re.findall(r'<meta name="description" content="([^"]*)"', head)
     descriptions.extend(desc)
     check(f"{url}: one description of 120–160 characters", len(desc) == 1 and 120 <= len(unescape(desc[0])) <= 160)
-    check(f"{url}: one title and matching social titles", len(titles) == 1 and all(
-        re.findall(rf'<meta {attribute} content="([^"]*)"', head) == titles
-        for attribute in ('property="og:title"', 'name="twitter:title"')))
+    social_titles = [re.findall(rf'<meta {attribute} content="([^"]*)"', head)
+                     for attribute in ('property="og:title"', 'name="twitter:title"')]
+    # The homepage deliberately has a search title and shorter social copy.
+    # Privacy is expected to retain one consistent title on all surfaces.
+    search_title_ok = len(titles) == 1 and "StudyCanvas" in titles[0]
+    social_title_ok = (all(len(values) == 1 and "StudyCanvas" in values[0]
+                           for values in social_titles)
+                       and social_titles[0] == social_titles[1])
+    landing_topics_ok = (url == SITE + "/" and search_title_ok and social_title_ok
+                        and "handwritten study notes" in titles[0].casefold()
+                        and "notebook for students" in social_titles[0][0].casefold())
+    check(f"{url}: one branded title and consistent social titles",
+          search_title_ok and social_title_ok
+          and (landing_topics_ok if url == SITE + "/" else social_titles[0] == titles))
     check(f"{url}: matching social descriptions", len(desc) == 1 and all(
         re.findall(rf'<meta {attribute} content="([^"]*)"', head) == desc
         for attribute in ('property="og:description"', 'name="twitter:description"')))
@@ -55,7 +66,13 @@ check("homepage JSON-LD includes site, page, web app, creator and FAQ", set(grap
 app = graph["WebApplication"]
 team = graph["Organization"]
 check("app schema has no unverified pricing or ratings", not any(k in app for k in ("offers", "aggregateRating", "review", "isAccessibleForFree")))
-check("creator references match the visible credit", team["name"] in idx.split("<footer")[1]
+about_section = re.search(r'<section\b[^>]*\bid="about"[^>]*>(.*?)</section>', idx, re.S)
+# Keep the creator visible in the project-history credit, without implying
+# that the original team or event still operates the independent notebook.
+check("creator references match the visible About project-history credit",
+      bool(about_section and team["name"] and re.search(
+          rf'<p>Project history:[^<]*{re.escape(team["name"])}[^<]*</p>',
+          about_section.group(1)))
       and app["creator"]["@id"] == graph["WebSite"]["creator"]["@id"] == team["@id"])
 faq = graph["FAQPage"]
 visible_faq = re.findall(r'<summary>(.*?)</summary>\s*<p>(.*?)</p>', idx, re.S)
