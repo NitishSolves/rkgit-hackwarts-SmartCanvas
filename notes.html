@@ -36,32 +36,33 @@
   <div class="search-wrap" role="search" aria-label="Search notes">
     <svg aria-hidden="true" focusable="false" class="search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
     <input type="text" class="search-input" id="search-input" placeholder="Search notes or subjects…" aria-label="Search notes"/>
-    <button class="search-clear" id="search-clear" aria-label="Clear search" style="display:none">×</button>
+    <button type="button" class="search-clear" id="search-clear" aria-label="Clear search" style="display:none">×</button>
   </div>
 
   <!-- Filter Chips -->
   <div class="filter-chips" id="filter-chips">
-    <button class="chip active" data-sub="all">All</button>
-    <button class="chip" data-sub="math">Math</button>
-    <button class="chip" data-sub="physics">Physics</button>
-    <button class="chip" data-sub="chem">Chemistry</button>
-    <button class="chip" data-sub="bio">Biology</button>
-    <button class="chip" data-sub="english">English</button>
-    <button class="chip" data-sub="history">History</button>
-    <button class="chip" data-sub="cs">CS</button>
-    <button class="chip" data-sub="other">Other</button>
+    <button class="chip active" data-sub="all" aria-pressed="true">All</button>
+    <button class="chip" data-sub="math" aria-pressed="false">Math</button>
+    <button class="chip" data-sub="physics" aria-pressed="false">Physics</button>
+    <button class="chip" data-sub="chem" aria-pressed="false">Chemistry</button>
+    <button class="chip" data-sub="bio" aria-pressed="false">Biology</button>
+    <button class="chip" data-sub="english" aria-pressed="false">English</button>
+    <button class="chip" data-sub="history" aria-pressed="false">History</button>
+    <button class="chip" data-sub="cs" aria-pressed="false">CS</button>
+    <button class="chip" data-sub="other" aria-pressed="false">Other</button>
   </div>
 
   <!-- Notes Grid -->
   <main class="notes-main" id="notes-main">
+    <p id="notes-results-status" class="notes-results-status" role="status"></p>
     <div class="empty-state" id="empty-state" style="display:none">
       <svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
         <rect x="14" y="12" width="44" height="56" rx="5"/>
         <path d="M14 22 Q8 22 8 28 Q8 34 14 34M14 38 Q8 38 8 44 Q8 50 14 50"/>
         <line x1="26" y1="30" x2="50" y2="30"/><line x1="26" y1="40" x2="50" y2="40"/>
       </svg>
-      <p class="empty-title">No notes yet</p>
-      <p class="empty-sub">Tap <strong>+</strong> to create your first note</p>
+      <p class="empty-title" id="notes-empty-title">No notes yet</p>
+      <p class="empty-sub" id="notes-empty-sub">Tap <strong>+</strong> to create your first note</p>
     </div>
     <div class="notes-grid" id="notes-grid"></div>
     <button class="load-more-btn" id="load-more" style="display:none">Load more notes</button>
